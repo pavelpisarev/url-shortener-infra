@@ -1,0 +1,98 @@
+nameOverride: ""
+fullnameOverride: ""
+
+imagePullSecrets: []
+
+secrets:
+  existingSecret: url-shortener-db
+
+backend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/pavelpisarev/url-shortener/backend
+    tag: ""
+    pullPolicy: IfNotPresent
+  containerPort: 8080
+  service:
+    type: ClusterIP
+    port: 8080
+  env:
+    PORT: "8080"
+    BASE_URL: "http://localhost"
+    LOG_LEVEL: info
+    POSTGRES_MAX_CONNS: "5"
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  probes:
+    liveness:
+      path: /healthz
+      initialDelaySeconds: 10
+      periodSeconds: 10
+    readiness:
+      path: /readyz
+      initialDelaySeconds: 5
+      periodSeconds: 5
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 70
+  terminationGracePeriodSeconds: 25
+  podAnnotations: {}
+  nodeSelector: {}
+  tolerations: []
+  # allows you to define rules for scheduling pods onto nodes based on labels and other criteria.
+  affinity: {}
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/pavelpisarev/url-shortener/frontend
+    tag: ""
+    pullPolicy: IfNotPresent
+  containerPort: 80
+  service:
+    type: ClusterIP
+    port: 80
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+  probes:
+    liveness:
+      path: /healthz
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    readiness:
+      path: /healthz
+      initialDelaySeconds: 5
+      periodSeconds: 10
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 70
+  podAnnotations: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+migrations:
+  enabled: true
+
+ingress:
+  enabled: true
+  className: ""
+  annotations: {}
+  host: localhost
+  tls:
+    enabled: false
+    secretName: ""
