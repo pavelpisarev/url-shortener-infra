@@ -1,0 +1,17 @@
+backend:
+  image:
+    repository: url-shortener-backend
+    tag: dev
+    pullPolicy: IfNotPresent
+  env:
+    BASE_URL: "http://localhost"
+
+frontend:
+  image:
+    repository: url-shortener-frontend
+    tag: dev
+    pullPolicy: IfNotPresent
+
+ingress:
+  className: traefik
+  host: localhost
