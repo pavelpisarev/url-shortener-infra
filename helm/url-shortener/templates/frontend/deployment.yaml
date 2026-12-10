@@ -53,6 +53,12 @@ spec:
             periodSeconds: {{ .Values.frontend.probes.readiness.periodSeconds }}
           resources:
             {{- toYaml .Values.frontend.resources | nindent 12 }}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
       {{- with .Values.frontend.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

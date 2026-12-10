@@ -2,6 +2,6 @@ apiVersion: v2
 name: url-shortener
 description: URL Shortener application chart (frontend and backend)
 type: application
-version: 0.1.1
-appVersion: "0.2.0"
+version: 0.1.2
+appVersion: "0.2.1"
 kubeVersion: ">=1.27.0-0"
