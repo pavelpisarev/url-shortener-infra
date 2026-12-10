@@ -10,7 +10,7 @@ backend:
   replicaCount: 1
   image:
     repository: ghcr.io/pavelpisarev/url-shortener/backend
-    tag: "0.2.0"
+    tag: "0.2.1"
     pullPolicy: IfNotPresent
   containerPort: 8080
   service:
@@ -53,9 +53,9 @@ frontend:
   replicaCount: 1
   image:
     repository: ghcr.io/pavelpisarev/url-shortener/frontend
-    tag: "0.1.1"
+    tag: "0.1.2"
     pullPolicy: IfNotPresent
-  containerPort: 80
+  containerPort: 8080
   service:
     type: ClusterIP
     port: 80

@@ -52,7 +52,7 @@ Use a values file for anything beyond a one-off demo. Do not commit secrets.
 ## What is created
 
 - Backend Deployment, Service and optional HPA
-- Frontend Deployment, Service and optional HPA
+- Frontend Deployment, Service and optional HPA; nginx runs as UID 101 on port 8080
 - ConfigMap with `PORT`, `BASE_URL` and `LOG_LEVEL`
 - Ingress routing `/api` and `/r` to backend and `/` to frontend
 - A `pre-install,pre-upgrade` Job that runs `/app/migrate` with `POSTGRES_URL`
@@ -62,8 +62,9 @@ The chart does not create PostgreSQL, Redis, PVCs or Secrets.
 ## Image versions
 
 `backend.image.tag` and `frontend.image.tag` are pinned independently.
-The defaults use backend `0.2.0` and frontend `0.1.1`; `.Chart.AppVersion`
-is only a fallback for an empty tag.
+The defaults use backend `0.2.1` and frontend `0.1.2`; `.Chart.AppVersion`
+is only a fallback for an empty tag. These tags are produced by the
+`backend-v0.2.1` and `frontend-v0.1.2` releases.
 
 ## Autoscaling
 
