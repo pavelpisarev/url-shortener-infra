@@ -59,6 +59,12 @@ Use a values file for anything beyond a one-off demo. Do not commit secrets.
 
 The chart does not create PostgreSQL, Redis, PVCs or Secrets.
 
+## Image versions
+
+`backend.image.tag` and `frontend.image.tag` are pinned independently.
+The defaults use backend `0.2.0` and frontend `0.1.1`; `.Chart.AppVersion`
+is only a fallback for an empty tag.
+
 ## Autoscaling
 
 HPA is disabled by default. It needs `metrics-server` and container CPU requests,
